@@ -87,7 +87,12 @@ B=[
   note='S1 최저(2,082,300, 35일) / AFS EUR 1,873.54(3~4주)는 EUR 1,550 기준 가장 비쌈 / 옥슨은 엔진메이커 견적 필요',
   rows=[R('WAGO controller for EGR system PFC200','750-8216/040-00',1,'SET','AFS EUR 1,873.54',a=q(eur=1873.54,lt=28),s=q(2082300,35),r=q(2300000,60,'OEM'))]),
 ]
-wb=Workbook(); ws=wb.active; ws.title='11.30 신규견적'
+VES = sys.argv[2] if len(sys.argv) > 2 else None
+if VES:
+    B=[b for b in B if b['vessel']==VES]
+    used={k for b in B for row in b['rows'] for k in row['s']}
+    SUPS=[(k,n) for k,n in SUPS if k in used]
+wb=Workbook(); ws=wb.active; ws.title=(VES or '11.30') + ' 신규견적'
 F='Arial'; f=lambda b=False,sz=9,c='000000',i=False: Font(name=F,size=sz,bold=b,color=c,italic=i)
 thin=Side(style='thin',color='BFBFBF'); BOX=Border(left=thin,right=thin,top=thin,bottom=thin)
 GRAY=PatternFill('solid',fgColor='EDEDED'); HEAD=PatternFill('solid',fgColor='D9D9D9'); YEL=PatternFill('solid',fgColor='FFF2CC')
@@ -109,7 +114,7 @@ def cmpf(r,fill=None):
     put(r,CMP+1,f'=IF({n}<2,"",MAX({lst})-{mn})',MONEY,fill=fill)
     put(r,CMP+2,f'=IF(OR({n}<2,{mn}=0),"",{L(CMP+1)}{r}/{mn})','0%',al='center',fill=fill)
 r=1
-ws.cell(r,1,'11/30 이후 신규 견적 비교 (기존 전체 비교표에 합치기 전 임시본)').font=f(True,13); r+=1
+ws.cell(r,1,(f'{VES} — ' if VES else '')+'11/30 이후 신규 견적 비교 (기존 전체 비교표에 합치기 전 임시본)').font=f(True,13); r+=1
 ws.cell(r,1,'KRW · VAT 별도 · 금액 = 수량 × 단가 · 납기 = 발주 후 일수(영업일 표기는 그대로 숫자 사용, 9주 = 63일) · 행마다 최저 금액 굵게').font=f(sz=9,c='595959'); r+=1
 for k,v in [('RMS','ACE-RMS: EXW KOREA · 선결제 · 유효 4주(품목별 10일 표기) · 견적번호 QKPC03PC2611270080(ONEIROI) / QKPC03PC2611240158(NELEUS 밸브)'),
             ('XINYUN','XINYUN (HONGKONG): USD → 아래 환율로 환산 · DDP SHANGHAI(그 외 국가는 실비) · 전액 선결제 후 5일 · XY-2026113012'),
