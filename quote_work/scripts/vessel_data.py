@@ -173,3 +173,167 @@ B.append(blk(O,'(품목 확인 필요)','Oil filter / suction filter (RMS KQU-12
  [R('Oil filter element','A406300401',4,'PCS','',r=Q(77500,10)),R('Suction filter assy (element)','A406302502',4,'PCS','',r=Q(225000,10))]))
 B.append(blk(O,'(품목 확인 필요)','Silver carbon wound filter (RMS KQU-124208)','RMS만 견적 / 5 영업일 / 인증서 포함',
  [R('Silver carbon wound filter','SKPM-SML-077-01',2,'PCS','',r=Q(253000,5))]))
+
+# ======================================================================
+# 12/08 갱신: 신규 견적 반영 + 요청서 확인 결과 반영 + AEOLUS/NELEUS 재구성
+# ======================================================================
+def find(vessel, maker, equip=None):
+    for b in B:
+        if b['vessel']==vessel and b['maker']==maker and (equip is None or equip in b['equip']): return b
+    raise KeyError((vessel, maker, equip))
+def addnote(row, t): row['note']=(row['note']+' / ' if row['note'] else '')+t
+A='AEOLUS'; N='NELEUS'; U='미확인'
+# ---------- MELICERTES ----------
+b=find(M,'GREEN INSTRUMENTS'); addnote(b['rows'][0],'XINYUN 이전 버전(11/25 15:13): USD 3,750/대, COPY PART, 12일 — 최신(15:22)은 USD 750 GENUINE 5일')
+b['note']='XINYUN 최신 견적(USD 750, 정품, 5일)이 다른 업체의 약 1/5 — 같은 번호(XY-2026112312)의 이전 버전은 USD 3,750 COPY PART(12일)이라 어느 쪽이 맞는지 확인 필수'
+b=find(M,'DR. E. HORN'); b['rows'][0]['s']['x']=Q(usd=4875,lt=40); addnote(b['rows'][0],'XINYUN: MEV283 신형, USD 4,875/대, DDP CHINA, 40일')
+b['note']='XINYUN 최저(약 658만원/대, 신형 MEV283, 40일) vs 옥슨 1,350만원/대(60일) / RMS 명판 사진 필요 / 단종 → MEV283 대체, 옥슨은 EXW DENMARK(운송·통관 별도)'
+b['rows'][1]['s']={'o':Q(100000,60)}
+for r_,(a_,l_) in zip(find(M,'AQUAFILTER')['rows'],((12.82,3),(13.94,3),(13.94,3),(13.94,3),(33.06,3))): r_['s']['a']=Q(eur=a_,lt=l_)
+find(M,'AQUAFILTER')['note']='AFS 최저(€12.82~33.06, 2~3일, 반품 불가) / RMS는 견적서 KRW 칸의 금액을 USD로 보고 환산(확인 필요) / 호환품(RMS)'
+b=find(M,'VEGA'); b['equip']='M/E EGR VEGABAR 83 (B83 H형 / S형)'
+b['rows']=[R('VEGABAR 83 B83.AMDUSGGMHXKI1AX (H형: 4~20mA HART, 표시창)','B83.AMDUSGGMHXKI1AX',1,'PCS',
+   '요청서 SLAVE(S/N 60392712)로 AFS는 H형을, KOSSCO는 MASTER(S/N 60290676)를 H형으로 견적 — MASTER/SLAVE ↔ 형식 매칭 본선 명판 확인 필요',
+   a=Q(eur=1696.66,lt=8),k=Q(1630000,35)),
+  R('VEGABAR 83 B83.AMDUSGGMSXKI1XX (S형: 차압용 보조 전자부)','B83.AMDUSGGMSXKI1XX',1,'PCS','요청서 MASTER(S/N 6290676)로 AFS는 S형을, KOSSCO는 SLAVE(S/N 60392712)를 S형으로 견적(같은 사유)',
+   a=Q(eur=1441.63,lt=8),k=Q(1430000,35))]
+b['note']='KOSSCO 최저 — 단 DDP·VAT 별도, 4~5주 / AFS 8일(반품 불가) / RMS 견적 불가 / KOSSCO 견적서는 다른 선박분(S/N 60392748, 61414087×2, 61414231×2 = 5대, 총 10,610,000원 + VAT 10%)까지 한 장에 포함'
+B.append(blk(M,'EL. STORE (RS PRO 외)','Electric store – cable, tape, tools (AFS 0000129926)','AFS만 견적 / 27품목 합계 €5,322.76 / 5일(장갑 2주) / 반품 불가 / 8번 PVC 테이프는 AFS가 단가 €0.24로 견적 — 단위 확인 필요',
+ [R(d,'',q,'PCS',n,a=Q(eur=u,lt=l)) for d,q,u,l,n in [
+  ('Flexicon FPAS conduit 10mm black 50m',1,213.77,5,''),('RS PRO brass cable gland PG9 (IP68)',20,4.76,5,''),('RS PRO cable tie 450×8 black PA66',2,20.23,5,''),
+  ('RS PRO cable tie 150×3.6 black PA66',5,88.81,5,''),('RS PRO cable tie 142×2.5 black nylon',3,3.64,5,''),('3M Scotch 35 yellow PVC tape 19mm×20m',10,18.92,5,''),
+  ('3M 33+ black PVC tape 19mm×20m',10,18.69,5,''),('PVC insulation tape 19mm blue 10m',10,0.24,5,'AFS: 이 품목으로 견적했으니 확인 요청'),('3M Scotch 35 white PVC tape 19mm×20m',10,19.97,5,''),
+  ('RS PRO red PVC tape 19mm×33m',10,8.18,5,''),('DeWalt tool bag 1680D with shoulder strap',1,259.11,5,''),('WAGO 221 lever connector set (2/3/5-way)',1,99.67,5,''),
+  ('Klein Tools ratcheting crimper for insulated terminals',1,83.95,5,''),('Wera insulated screwdriver set 17pc',1,208.85,5,''),('Stanley FMHT66719-0 electric screwdriver 0.9Nm USB',1,107.77,5,''),
+  ('HellermannTyton halogen-free heat shrink 3mm×1.2m',5,22.55,5,''),('TE heat shrink 4mm×1.2m 4:1',5,18.58,5,''),('TE heat shrink 6mm×1.2m 3:1',5,20.00,5,''),
+  ('Vishay 534 5kΩ rotary potentiometer 10-turn',2,78.41,5,''),('Legrand Plexo junction box IP55 105mm',1,23.64,5,''),('MG Chemicals lead-free flux paste 50ml',1,27.57,5,''),
+  ('Weller lead-free solder wire 300µm',1,76.59,5,''),('XL A670 cut F13 PU glove black',20,9.17,14,''),('XXL A780 FR arc cut D13 level 2 glove',6,23.23,14,''),
+  ('Peli IECEx LED torch yellow rechargeable 110lm',10,147.84,5,''),('RS PRO ATEX magnetic field detector 0.3mT',1,147.08,5,''),('Unilite LED hand lamp rechargeable',2,280.24,5,'')]]))
+B.append(blk(M,'FRANCIS SEARCHLIGHTS','Bridge / ice search light lamp (AFS 0000130733)','AFS만 견적 / 단가 €14.05 / 납기 미기재 / 요청서(36번)는 Xenon 램프 D20195 ×2인데 AFS는 Halogen 램프 230V 2000W GY16 CP43 ×3 견적 — 램프 종류·수량 확인 필요',
+ [R('Searchlight lamp 230V 2000W GY16 CP43 (Halogen)','',3,'PCS','요청서: Bridge Search Light LX480RC 2000W Xenon lamp D20195 ×2',a=Q(eur=14.05,lt=None,org='대체품'))]))
+B.append(blk(M,'EMERSON (AVENTICS)','Air regulator 1/2" G 10 bar (AFS 0000130404)','AFS만 견적 / 5일 / 반품 불가',
+ [R('Air regulator 1/2" G, 10 bar, R412007121 AS3-RGS (5200 L/min)','R412007121',2,'PCS','',a=Q(eur=226.55,lt=5))]))
+# ---------- ONEIROI ----------
+B.append(blk(O,'MAN B&W (ME 5G70ME-C10.5-GA)','M/E flow switch / temperature sensor + control signal PCB (요청 24번)','XINYUN만 견적 / 2세트 USD 2,516/세트(품목 1·2를 1세트로 묶음) / DDP SHANGHAI / 본선 입항 CHINA 12/15 — 긴급',
+ [R('Flow switch / temperature sensor (TE8113/FS8114) + control signal PCB – 1 SET','EA-01-6550-0001 / -0005 (book 5 p.12)',2,'SET','요청: 센서 2개 + PCB 2개 = 2세트 / XINYUN USD 2,516 / 납기 미기재 / 매뉴얼에 메이커·모델 없음 — 첨부 참조',x=Q(usd=2516,lt=None))]))
+B.append(blk(O,'REXROTH (gas bleed valve)','Seat valve R900214055 M-3SED6CK1X/350CG24N9K4QMAG24 (AFS 0000129910)','AFS만 견적 / 약 7일 / 반품 불가 / Gas bleed valve 예비품',
+ [R('Seat valve M-3SED6CK1X/350CG24N9K4QMAG24','R900214055',2,'PCS','AFS €1,894.20',a=Q(eur=1894.2,lt=7))]))
+b=find(O,'NORGREN'); b['note']='RMS: 명판·상세 사진 필요 / DINTEC 견적 불가'
+b=find(O,'(품목 확인 필요)','Oil filter'); b['maker']='DONGHWA PNEUTEC (MAIN AIR COMP. H-274)'; b['equip']='Main air compressor – oil filter / suction filter (RMS KQU-124207)'
+b['note']='RMS만 견적 / 10 영업일 / 본선 요청(11/27, Routine): 싱가포르 12월 입항'
+b=find(O,'(품목 확인 필요)','Silver carbon'); b['maker']='SAMKUN CENTURY (F.W. STERILIZER)'; b['equip']='F.W. sterilizer – silver carbon wound filter (RMS KQU-124208)'
+b['note']='RMS만 견적 / 5 영업일 / 인증서 포함 / 본선 요청(11/27, Routine): 싱가포르 12월 입항'
+b=find(O,'HMMCO (INCINERATOR)'); b['note']='RMS만 견적 / 3 영업일 / 안전장치(온도센서·화염감지기·압력스위치)는 본선 예비 없음 — 없으면 소각기 운전 불가 / 요청 11/27(Routine) 싱가포르 12월 / 일부 품목은 MELICERTES 건과 같은 단가'
+find(O,'DONGHWA PNEUTEC')['note']='RMS만 견적 / 21 영업일 / NELEUS 건 RMS 10/30 단가보다 14~201% 비쌈 / 5번 H300E는 JEMACO / 본선 요청 11/27(Routine) 싱가포르 12월'
+find(O,'DONGHWA PNEUTEC')['equip']='Service/control air compressor NeX-55WB (RMS KQU-124206)'
+b=find(O,'미제시 품목'); b['equip']='TMC N2 generator / RIKEN gas detection'
+tmc=[('Oil filter','705050',6,'pc'),('Shaft seal kit','302763',1,'pc'),('Elastic ring','304375',1,'pc'),('Coupling half','304376',1,'pc'),('Oil separator','700230',4,'pc'),
+     ('O-ring','302507',4,'pc'),('O-ring','302508',4,'pc'),('Condensate drain','302839',1,'pc'),('Air filter (Maritime Protection AS)','704150',4,'pc')]
+b['rows']=[R('[TMC N2 generator] '+d,p,q,u,'본선 요청 11/27(Routine, 연간 소모품) / 견적 낸 업체 없음',r=T('회신 대기'),d=T('추후 제시')) for d,p,q,u in tmc]+b['rows'][1:]
+# ---------- AEOLUS ----------
+B.append(blk(A,'EATON UPS','Custody transfer UPS battery (9SX3000IM)','옥슨 최저(ES9-12 대체품, 3일) / 정품이면 S1 451,000원(3일) 또는 한일 610,060원(5일)',
+ [R('Custody transfer system battery 12V 9Ah ×8 (replacement for 9SX3000IM)','744-A4313',1,'SET','옥슨: ES9-12 / 한일: EATON 정품 / S1: UPS 본체 1대분 12V 9AH 8CELL / 납기 2027.03',o=Q(190000,3,'미기재'),s=Q(451000,3),h=Q(610060,5))]))
+B.append(blk(A,'DONGHWA PNEUTEC','Control air compressor NeX-55WB – temperature sensor','S1 최저(OEM 7일) / RMS 4일 / 옥슨 3일 / DINTEC 정품 30일',
+ [R('Temperature sensor','NXW55-480R Part 18',1,'EA','',o=Q(247800,3),r=Q(161000,4),s=Q(99000,7,'OEM'),d=Q(250000,30))]))
+B.append(blk(A,'SEBANG GLOBAL BATTERY (ROCKET)','Ship\'s batteries (대체품)','한일 약 5% 저렴 / 옥슨 3일 / 위험물(해외탁송 불가) / Radio 배터리는 사양·수량이 달라 비교 제외',
+ [R('General battery 2V (MSB600) 600Ah','KT-20723',12,'EA','옥슨 1SET(=12PCS) 3,726,000 → 셀당 환산',o=Q(310500,3,'대체품'),h=Q(297000,5,'대체품')),
+  R('Main UPS battery 12V 200Ah (ESP200)','DH-BC-12-ESP-0200-01',20,'EA','옥슨 "1 SET×411,700" 기재(NOT SET) → 블록 단가로 환산, 확인 필요',o=Q(411700,3,'대체품'),h=Q(392040,5,'대체품')),
+  R('IAS UPS battery 12V 150Ah (ESP150)','H2523-SP-4001',40,'EA','옥슨 "2 SET×351,900" 기재(NOT SET) → 블록 단가로 환산, 확인 필요',o=Q(351900,3,'대체품'),h=Q(332640,5,'대체품')),
+  R('Starting battery for water mist 12V 60Ah (AGM60L2)','',2,'EA','',o=Q(125350,3,'대체품'),h=Q(118800,5,'대체품')),
+  R('Radio battery 24V 200Ah (ESP200-12)','KT-20723',20,'EA','한일 12V 블록 20EA / 옥슨 2V 셀 12PCS=1SET 1,600,800 — 사양·수량 확인 필요',force=False,h=Q(392040,5,'대체품'),o=T('수량 확인'))]))
+_me=[('Air filter complete NORGREN F05G-2AN-AM3','5672-0260-0001-57',8,'set',Q(517500,10,'정품'),Q(621000,5,'OEM')),
+     ('Air filter element (service kit F05G 40mic)','3653-28',100,'pcs',Q(86300,70,'정품'),Q(99500,90,'OEM')),
+     ('Oxygen sensor A (SET 판매)','5672-0260-0001-248',20,'set',Q(1725000,90,'정품'),None),('Oxygen sensor B (A에 포함)','5672-0260-0001-320',20,'set',T('A에 포함'),None),
+     ('Pressure transmitter B','5672-0260-0001-261',2,'set',Q(517500,90,'정품'),None),('Pressure transmitter A','5672-0260-0001-273',2,'set',Q(322000,90,'정품'),None),
+     ('3/2-way solenoid valve','3472-0200-0017-102',2,'set',Q(1127000,30,'정품'),None),('O-ring','3472-0200-0017-24',2,'pc',T('엔진메이커 견적 필요'),None),
+     ('4/3-way proportional valve','4272-2012-0002-369',2,'set',T('중국업체 견적'),None),('Repair kit','4272-2012-0002-308',30,'set',T('엔진메이커 견적 필요'),None),
+     ('Screw','4272-2012-0002-382',12,'pc',T('엔진메이커 견적 필요'),None),('Pressure transducer WIKA IS-3','4272-2012-0002-142',5,'pc',Q(1265000,60,'정품'),None),
+     ('Packing','5472-0900-0255-242',4,'pc',T('엔진메이커 견적 필요'),None),('Packing','5472-0900-0255-421',2,'pc',T('엔진메이커 견적 필요'),None),
+     ('Pressure transducer KISTLER','2272-1000-0023-28',2,'pc',Q(7705000,10,'정품'),None),('Packing','2272-1000-0023-16',4,'pc',Q(11500,10,'정품'),None),
+     ('Indicator valve','2272-1000-0023-185',2,'pc',T('엔진메이커 견적 필요'),None),('EGR pH sensor CPS11D-7BY21 (new type)','EW-29-6549-0007-0',8,'pc',Q(1265000,10,'정품'),None)]
+_rows=[]
+for d,p,q,u,ov,rv in _me:
+    s={'o':ov}
+    if rv: s['r']=rv
+    _rows.append(R(d,p,q,u,'',**s))
+for d,p,q,u,ov,note in [('[중국 옵션] Oxygen sensor A','5672-0260-0001-248',20,'set',Q(354200,15,'정품'),''),('[중국 옵션] Oxygen sensor B','5672-0260-0001-320',20,'set',Q(354200,15,'정품'),''),
+    ('[중국 옵션] Pressure transmitter B','5672-0260-0001-261',2,'set',Q(708400,15,'정품'),''),('[중국 옵션] Pressure transmitter A','5672-0260-0001-273',2,'set',Q(483000,15,'정품'),''),
+    ('[중국 옵션] 4/3-way proportional valve','4272-2012-0002-369',2,'set',Q(5820000,120,'정품'),''),('[중국 옵션] Pressure transducer','4272-2012-0002-142',5,'pc',Q(1320200,60,'정품'),'')]:
+    _rows.append(R(d,p,q,u,'옥슨 EXW CHINA 대안 — 소계 제외',opt=True,o=ov))
+B.append(blk(A,'HANWHA MAN B&W','M/E 5G70ME-C10.5-GA (옥슨 IOB-AEL-26-1016)','비교금액은 RMS와 겹치는 Air filter 2품목 기준(옥슨 최저, RMS는 요소 90일) / 나머지는 옥슨만(일부 엔진메이커 견적 필요·중국 대안은 EXW CHINA) / 결제 3개월',_rows))
+B.append(blk(A,'WAGO','M/E EGR system controller PFC200','S1 최저(2,082,300원·35일) / RMS 60일 / AFS €1,873.54(3~4주, EUR 1,550원 환산 시 가장 비쌈) / 옥슨은 엔진메이커 견적 필요',
+ [R('WAGO controller for EGR system (PFC200, extreme version)','750-8216/040-00',1,'SET','S1: 2×Ethernet, RS-232/485, CAN, CANopen, PROFIBUS slave',o=T('견적 필요'),r=Q(2300000,60,'OEM'),s=Q(2082300,35),a=Q(eur=1873.54,lt=28))]))
+B.append(blk(A,'ALFA LAVAL (FWG)','Fresh water generator AQUA – plate gaskets / ejector zinc anode','정품은 DINTEC 최저(3,450,000원, 15일) / RMS 3,717,500원 / 옥슨 475,000원은 중국산 대체품(EXW CHINA, 운송·통관 별도) / 아연 anode는 옥슨만 스케치 주면 제작 / DINTEC 최소 발주 60만원(미달 시 handling 10만원)',
+ [R('Zinc anode for ejector pump CNL 66-65/160','6',20,'PCS','옥슨: 스케치 도면 주면 국내 제작 / RMS: 공급범위 아님 견적 불가',o=T('스케치 필요'),r=T('견적 불가'),d=T('추후 제시')),
+  R('End plate, utility gasket','39007033-06',10,'PCS','',o=Q(19000,10,'대체(EQ)'),r=Q(148700,14),d=Q(138000,15)),
+  R('End plate, start plate gasket','39007035-06',5,'PCS','',o=Q(19000,10,'대체(EQ)'),r=Q(148700,14),d=Q(138000,15)),
+  R('Process plate gasket','39007034-06',10,'PCS','',o=Q(19000,10,'대체(EQ)'),r=Q(148700,14),d=Q(138000,15)),
+  R('Handling & export packing charge','HC',1,'TIME','',o=Q(20000,10,'대체(EQ)'))]))
+_bc=[('Diaphragm 50A – barrier secondary exhaust (BWDH 385)','25',232500,229900,230000),('Diaphragm disc 50A – barrier secondary exhaust','24',122400,121000,121000),
+     ('Diaphragm 40A – barrier secondary supply (BWDP 434)','25 / 23',232500,193600,19400),('Diaphragm disc 40A – barrier secondary supply','24 / 22',122400,121000,121000),
+     ('Diaphragm 80A – CG408/CG409 (BWDH 386)','25',232500,229900,230000),('Diaphragm disc 80A – CG408/CG409','24',122400,121000,121000)]
+_r=[R(d,p,2,'PC','',o=Q(ou,30),s=Q(su,40),g=Q(gu,40)) for d,p,ou,su,gu in _bc]
+addnote(_r[0],'S1·GMS: 1~4번은 오보급 방지를 위해 밸브 번호(CN103/CN203/CO303/CN403 등) 중 1개 본선 확인 필요'); addnote(_r[2],'GMS 19,400은 다른 사이즈(230,000) 대비 너무 낮아 194,000 오타 가능성')
+B.append(blk(A,'BY CONTROL','Cargo PCV diaphragm (AEO-C-SP-26-V-0011)','GMS 최저(단 3번 단가 오타 의심 — 194,000이면 GMS 약 203만원) / 납기 옥슨 30일, S1·GMS 40일',_r))
+_hi=[('Pusher complete','1301',18,187550,347700,46500,50,50,10),('O-ring','8402',18,1210,3500,2500,10,20,1),('O-ring','8404',36,1870,5300,4100,10,20,1),('O-ring','8403',9,1870,5300,2500,10,20,1),
+     ('O-ring','8401',9,1210,3500,2500,10,20,1),('O-ring','8405',27,1870,5300,2500,10,20,1),('O-ring','8406',9,1540,5300,2500,10,20,1),('O-ring','8407',9,1540,5300,2500,10,20,1),
+     ('Gasket','8801',27,770,3500,2500,10,20,40),('Gasket','8802',9,770,3500,2500,10,20,1)]
+_r=[R(d,p,q,'PC','',s=Q(su,sl,'OEM'),g=Q(gu,gl,'대체(EQ)'),d=Q(du,dl)) for d,p,q,su,gu,du,sl,gl,dl in _hi]
+addnote(_r[0],'DINTEC: Pusher complete(1301)는 N/A(MOQ 100) → Pusher body(1302) 44,000 + O-ring P34(8410) 2,500 = 46,500/세트로 환산, 구성 다름 / 재고 11개, 7개는 10일 / 9H35DF 기준')
+B.append(blk(A,'HIMSEN','G/E HG2330 (H35DF) dual valve timing (AEO-E-SP-26-V-0017)','DINTEC 최저(정품, 대부분 재고) 단 Pusher complete 대안 / S1 OEM / GMS 대체품 / Pusher 납기 S1·GMS 50일',_r))
+B.append(blk(A,'ALFA LAVAL (IGG)','Inert gas generator O2 analyzer panel – gas bottle','S1 330,000(30 영업일) vs GMS 340,000(3일) — 1만원 차이, 납기는 GMS가 훨씬 빠름',
+ [R('Gas bottle (TAG 7050, 3.4L/6.5kg)','12',1,'EA','GMS: MSDS·용기 성적서 제공 / S1: 국문 성적서만 제공',s=Q(330000,30,'OEM'),g=Q(340000,3,'OEM'))]))
+_sg=[('O-ring','323',3,3630,3300),('O-ring','116',3,5330,4900),('O-ring','117',3,22630,20600),('Main seal ring','118',3,302500,275000),('O-ring','107',3,118460,107700),('O-ring','142',3,20570,18700),
+     ('O-ring','102',3,22630,20600),('O-ring (pilot valve)','129',20,6660,6100),('O-ring (pilot valve)','127',40,6660,6100),('O-ring (pilot valve)','126',40,4000,3700),('O-ring (pilot valve)','131',20,7990,7300),
+     ('Valve seat','132',20,101160,92000),('Valve guide','125',2,186340,169400),('Drain nozzle','104',2,18640,17000),('O-ring – water chamber','708',10,5330,4900),('Packing – water chamber','711',5,4000,3700),
+     ('Steel ball – vertical shaft','536',1,2670,2500),('Angular ball bearing – vertical shaft','532',2,53240,48400),('Collar – vertical shaft','538',1,41260,37600),('Cylindrical roller bearing – vertical shaft','529',2,134430,122300),
+     ('Deep groove ball bearing – vertical shaft','511',2,99830,90800),('O-ring – vertical shaft','505',4,7990,7300),('O-ring – vertical shaft','517',2,4000,3700),('O-ring – vertical shaft','519',2,4000,3700),
+     ('O-ring – vertical shaft','524',2,2670,2500),('Upper spring – vertical shaft (6EA=1SET)','508',1,327430,297700),('Oil seal – horizontal shaft','609',2,10650,9700),('Collar (2) – horizontal shaft','627',1,91840,83500),
+     ('O-ring – horizontal shaft','610',2,11980,10900),('Deep groove ball bearing – horizontal shaft','602',4,21300,19400),('O-ring – horizontal shaft','624',2,7990,7300),('Oil seal – horizontal shaft','625',2,10650,9700),('Collar (1) – horizontal shaft','6170',1,91840,83500)]
+_r=[R(d,p,q,'EA','',s=Q(su,14,'정품'),g=Q(gu,15,'정품')) for d,p,q,su,gu in _sg]
+addnote(_r[25],'S1·GMS 모두 1SET(=6PC) 단위 공급 — 청구 수량 1이 1세트인지 확인')
+B.append(blk(A,'SAMGONG','W.T.S purifier ONZ36+N37 (AEO-E-SP-26-V-0018)','GMS 최저(약 9%↓, 정품, 15일) / S1 14 영업일',_r))
+B.append(blk(A,'SKF MARINE','Oily water separator E5310 – HycaSep long element','단가: 옥슨 230,000원/개(중국산 EQ, 15일, EXW CHINA) vs XINYUN USD 2,480/개(약 335만원, 정품, 18일, DDP CHINA) — XINYUN 단가가 옥슨의 약 15배라 확인 필요 / RMS 회신 대기',
+ [R('HycaSep element (long filter) – 롱 엘리먼트 5PC (초도품 숏 10PC 수령)','245 (175912)',5,'PC','본선: 초도품으로 숏 엘리먼트(175913) 10pc가 와서 롱 엘리먼트 필요',o=Q(230000,15,'대체(EQ)'),x=Q(usd=2480,lt=18),r=T('회신 대기'))]))
+B.append(blk(A,'WEIDMULLER','Generator ECS battery 24VDC/12Ah','옥슨만 견적 / 3일 / ES12-12 대체',
+ [R('Generator ECS battery 24VDC/12Ah (BPS002117)','2789920000',4,'SET','옥슨: ES12-12 대체 제안',o=Q(40000,3,'미기재'))]))
+B.append(blk(A,'HI BALLAST','BWTS rectifier PCB / IGBT / current sensors (AEO-C-SP-26-V-0013)','RMS만 일부 견적(전류센서 2종·IGBT) / PCB·IGBT 드라이버는 RMS 확인 중',
+ [R('Rectifier PCB HIRS38-04','12',1,'PC','',r=T('확인 중')),R('IGBT driver unit HICK92-06','10',4,'PC','',r=T('확인 중')),
+  R('Current sensor TM4A300-04DA15 (LOT 230102)','',3,'PC','',r=Q(33000,21)),R('Current sensor SMA100-04D15 (LOT 220930)','',3,'PC','',r=Q(24700,21)),R('IGBT FF200R 12KT4','5',2,'PC','RMS 납기 3 영업일',r=Q(191000,3))]))
+B.append(blk(A,'HI BALLAST','BWTS hydraulic power pack (AEO-C-SP-26-V-0012)','DINTEC만 견적(5,590,000원, 정품, 55일, HIB NF-6500) / 다른 업체는 "현대마린솔루션 직구매 권유" 회신 — 직구매 가격 필요',
+ [R("Hydraulic power pack for electro hyd. valve (FCV-1211/2211, N-EX, AVT1)",'10',1,'SET','다른 업체 회신: 현대마린솔루션에서 직구매 권유',d=Q(5590000,55))]))
+B.append(blk(A,'KOBELCO','FG compressor lube oil pump GCC-R2T-93 (AEO-C-SP-26-V-0010)','옥슨만 견적 / EXW JAPAN(운송·통관 별도) / 30일',
+ [R('Mechanical seal','520',1,'PCS','',o=Q(3100000,30)),R('O-ring','531',1,'PCS','',o=Q(70000,30)),R("Maker's handling & export packing charge",'HC',1,'TIME','',o=Q(100000,30))]))
+B.append(blk(A,'JUNG-A MARINE','Wire rope 110M (availability check)','GMS만 견적 / 포장·운임 별도 / 7일',[R('Wire rope 110M','',1,'PC','포장·운임 별도',g=Q(770000,7))]))
+# ---------- NELEUS ----------
+_nd=[('Air suction valve','VAL1700080-00',3,2817040,3134000,20,15,1260000,473000),('Air filter element','FIL1200002-00',4,282440,296600,20,3,150000,39600),
+     ('Oil filter element','FIL1300001-00',6,282440,296600,20,3,103000,79200),('Oil separator element','FIL1200008-00',6,936560,983400,20,3,900000,396000),
+     ('Oil separator gasket','GAS100058-00',6,57040,63500,20,15,23000,4950),('Pressure sensor','SEN1100001-00',2,563040,591200,20,3,254000,198000),
+     ('Temperature sensor','SEN1100002-01',2,203320,213500,20,3,160000,99000),('Thermostat V/V','VAL4500004-00',2,717600,798400,20,15,550000,None),
+     ('3-way test valve','VAL1000002-00',2,78200,172000,20,15,138000,None),('Auto drain trap','VAL1900001-00',2,229080,254900,20,15,69000,None)]
+_r=[]
+for i,(d,p,q,hu,ou,hl,ol,ru,su) in enumerate(_nd):
+    s={'h':Q(hu,hl),'o':Q(ou,ol),'r':Q(ru,15 if i==7 else 4)}
+    s['s']=Q(su,None,'미기재') if su else T('N/A')
+    _r.append(R(d,p,q,'PCS','S1: 규격(사양) 확인 필요' if i<4 else ('RMS: 데이터 동일 여부 확인 요청' if i in (0,7,8) else ''),**s))
+B.append(blk(N,'DONGHWA PNEUTEC','GS & control air compressor NeX-55WB','RMS 최저(한일 대비 약 38%↓, 4일) / S1은 더 싸지만 납기·구분 미기재, 1~4번 규격 확인 필요 / 주의: 같은 P/N을 ONEIROI에서 RMS가 14~201% 더 비싸게 견적(12/08 ONEIROI 블록 참고) — 이 단가가 아직 유효한지 확인',_r))
+B.append(blk(N,'BB BATTERY','UPS battery BB HR4.2-12FR 12V 4.5Ah','옥슨 약 2% 저렴 + 3일 / 위험물(해외탁송 불가)',[R('BB HR4.2-12FR 12V 4.5Ah','',8,'PCS','',o=Q(115000,3),h=Q(116820,10))]))
+B.append(blk(N,'HF SCIENTIFIC','BWTS TRO analyzer – reagent kit total chlorine','S1 최저 3일 / RMS 3일 / 한일 5일',[R('Reagent kit – total chlorine (buffer 475ml, indicator 125ml×4, DPD×4)','9991',4,'KIT','',h=Q(849600,5),r=Q(795000,3),s=Q(759000,3))]))
+B.append(blk(N,'SEANET / D&J WITH','CCTV system','카메라는 DINTEC 최저(2,700,000원, 50일) / 모터는 RMS 최저(1~2 영업일) / 모터 드라이버는 한일 N/A·DINTEC 추후 제시 → 비교 제외',
+ [R('CCTV camera motor','BL3630L-06P+IG32 DC 12V 1/139',5,'PCS','한일: 모터+감속기 견적 / DINTEC: 모델명 재확인 요청',h=Q(100300,50),r=Q(80400,2),d=T('추후 제시')),
+  R('CCTV camera motor driver','BLDC BL36301-12V PTZ PBC',5,'PCS','RMS: 모터만 단독 판매 안 됨(축 짧음) — 감속기 포함 구성 권장',h=T('N/A'),r=Q(41500,2),d=T('추후 제시')),
+  R('SEANET camera (SFC-1002 complete, 단종 대체)','CTVS252521',1,'PCS','세팅용 카메라 넘버 필요',h=Q(4012000,50,'호환품'),r=Q(3450000,42),d=Q(2700000,50))]))
+B.append(blk(N,'DANFOSS','Emission control pressure transmitter','RMS만 견적 / 90일',
+ [R('MBS3350 0~10 bar','060G6529',2,'PCS','',r=Q(249000,90)),R('MBS3300 0~10 bar','060G6395',2,'PCS','',r=Q(180000,90))]))
+B.append(blk(N,'NORGREN','M/E EGR air filter / service kit','단가 없음 — RMS 명판·상세 확인 필요',
+ [R('Air filter F05G-2AN-AM3','5672-0260-0001 Part 57',6,'SET','',r=T('명판 확인 필요')),R('Service kit for air filter F05G 40mic','3653-28',40,'PCS','',r=T('명판 확인 필요'))]))
+B.append(blk(N,'KEYSTONE (K-VALVE)','Butterfly valve lug type JIS 10K (SC/ALBC/SUS304/NBR, w/o actuator)','RMS 최저(INL보다 약 4%, KOSSCO보다 약 8% 저렴) / 납기 모두 9주 / KOSSCO만 DDP, RMS·INL은 EXW BUSAN / 모두 100% 선결제 / KOSSCO 견적서 RFQ#가 VEGABAR 83으로 잘못 표기',
+ [R('Butterfly valve 350A (14") – DWG 002-000-027 Rev.5','FIG.2',1,'PCS','',r=Q(2290000,63),i=Q(2390000,63),k=Q(2480000,63)),
+  R('Butterfly valve 550A (22") – DWG 002-000-016 Rev.7','FIG.2',1,'PCS','',r=Q(10200000,63),i=Q(10630000,63),k=Q(11070000,63)),
+  R('Butterfly valve 600A (24") – DWG 002-000-016 Rev.7','FIG.2',1,'PCS','RMS 납기 9주(협의 가능)',r=Q(11700000,63),i=Q(12180000,63),k=Q(12680000,63))]))
+# ---------- 선박 미확인 ----------
+B.append(blk(U,'RMS 12/03 견적 (선박 미기재)','Limit switch / lifeboat compass / V-belt (QKPC03PC2612030055)','RMS만 견적 / 5~7 영업일 / 견적서에 선박 표기 없음("TBN") — 어느 선박 요청인지 확인 필요',
+ [R('Limit switch up LX918-11L 316L','LX918-11L 316L',4,'PCS','',r=Q(64600,7)),
+  R('Lifeboat compass with cover, CCS cert. 50mm (YUQIN YQ-50F) – "Compass, wheelmarked" 대체','101181',1,'EA','RMS: 대체품 제안',r=Q(96900,7,'대체품')),
+  R('V-belt 380J-3 SIYANG SY000838 V13×1050','',2,'PCS','',r=Q(58000,7)),R('V-belt 380J-3 SIYANG SY000838 V13×1050','',1,'PCS','',r=Q(58000,7)),
+  R('Handling cost','',1,'PCS','RMS 별도 청구',r=Q(280000,7))]))

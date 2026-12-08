@@ -7,16 +7,19 @@ from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
 from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import get_column_letter as L
 VES=sys.argv[2]
-SUPS_ALL=[('x','XINYUN','XINYUN'),('a','AFS','AFS'),('o','옥슨','옥슨'),('r','RMS','RMS'),('s','S1 마린','S1'),('g','GMS','GMS'),('h','한일후지','한일'),('d','DINTEC','딘텍')]
+SUPS_ALL=[('x','XINYUN','XINYUN'),('a','AFS','AFS'),('o','옥슨','옥슨'),('r','RMS','RMS'),('s','S1 마린','S1'),('g','GMS','GMS'),('i','INL GLOBAL','INL'),('k','KOSSCO','KOSSCO'),('h','한일후지','한일'),('d','DINTEC','딘텍')]
 TERMS={'x':'XINYUN (HONGKONG): USD → 환율 환산 · DDP CHINA/SHANGHAI (그 외 국가는 실비) · 선결제',
  'a':'AFS EUROPE (네덜란드): EUR → 환율 환산 · 모든 품목 반품 불가',
  'o':'EXW BUSAN (일부 EXW CHINA/DENMARK → 운송·통관 별도) · 납품 후 1개월 결제 (M/E·일부 3개월) · 유효 20일',
  'r':'ACE-RMS: EXW KOREA · 선결제 · 유효 4주(품목별 10일) · 납기 "영업일/주" 표기는 상한값을 일수로 환산',
  's':'S1 마린: KRW (일부 USD/EUR) · 결제·인도조건 미기재 · 11/6 이후 견적은 영업일 기준',
  'g':'Global Marine Service: EXW BUSAN · 결제 AS USUAL',
+ 'i':'(주)아이엔엘글로벌: EXW BUSAN · 100% T/T 선결제 · 유효 30일',
+ 'k':'KOSSCO(거제): DDP(도착도) · 100% T/T 선결제 · 견적서별 유효 ~1개월 · 견적서 금액은 VAT 10% 별도',
  'h':'EXW BUSAN · 선결제 · 유효 5일',
  'd':'DINTEC: EXW BUSAN · 선결제 · 유효 약 30일 · 수출 포장비 실비 별도 (싱가포르 견적은 USD)'}
-B=[b for b in ALL if b['vessel']==VES]
+VORDER=['AEOLUS','MELICERTES','NELEUS','ONEIROI','미확인']
+B=[b for b in ALL if VES=='ALL' or b['vessel']==VES]
 def priced(v): return bool(v) and any(v.get(k) is not None for k in ('up','usd','eur'))
 for b in B:
     b['sup']=[k for k,_,_ in SUPS_ALL if k not in b['excl'] and any(priced(r['s'].get(k)) for r in b['rows'] if not r['opt'])]
@@ -36,7 +39,7 @@ def grp(b):
     if len(b['sup'])>=2: return '여러 업체 (겹치는 품목 없음)'
     return (NAME[b['sup'][0]]+' 단독') if b['sup'] else '단가 없음'
 for b in B: b['group']=grp(b)
-B.sort(key=lambda b:(0 if b['cmp'] else (1 if b['sup'] else 2), -len(b['sup']) if b['cmp'] else 0, [KEYS.index(k) for k in b['sup']]))
+B.sort(key=lambda b:(VORDER.index(b['vessel']),0 if b['cmp'] else (1 if b['sup'] else 2), -len(b['sup']) if b['cmp'] else 0, [KEYS.index(k) for k in b['sup']]))
 wb=Workbook(); ws=wb.active; ws.title='견적비교'
 F='Arial'; fnt=lambda b=False,sz=9,c='000000',i=False: Font(name=F,size=sz,bold=b,color=c,italic=i)
 thin=Side(style='thin',color='BFBFBF'); BOX=Border(left=thin,right=thin,top=thin,bottom=thin)
@@ -62,7 +65,7 @@ def cmpf(r,nocmp=False,fill=None):
     put(r,CMP+1,f'=IF({n}<2,"",MAX({lst})-{mn})',MONEY,fill=fill)
     put(r,CMP+2,f'=IF(OR({n}<2,{mn}=0),"",{L(CMP+1)}{r}/{mn})','0%',al='center',fill=fill)
 row=1
-ws.cell(row,1,f'{VES} 스페어 견적 비교 (10/30 ~ 12/01 누적, '+' / '.join(NAME[k] for k in KEYS)+')').font=fnt(True,13); row+=1
+ws.cell(row,1,f'{"전체 선박" if VES=="ALL" else VES} 스페어 견적 비교 (10/30 ~ 12/08 누적, '+' / '.join(NAME[k] for k in KEYS)+')').font=fnt(True,13); row+=1
 ws.cell(row,1,'KRW · VAT 별도 · 금액 = 수량 × 단가 · 납기 = 발주 후 일수 · 행마다 최저 금액 굵게 · 차이% = (최고−최저)/최저 · 비교금액 = 블록 안 모든 업체가 견적 낸 품목만 합산').font=fnt(sz=9,c='595959'); row+=1
 for k in KEYS:
     ws.cell(row,1,NAME[k]).font=fnt(True); ws.cell(row,3,TERMS[k]).font=fnt(); row+=1
@@ -93,8 +96,9 @@ ws.cell(row,1,'1. 메이커별 요약').font=fnt(True,11); row+=1
 row=header(row,['No','메이커','장비','선박','품목수']+['','금액','납기','구분']*NS+['최저','차액','차이%','비고'])
 sum_start=row; srow={}; last=None
 for i,b in enumerate(B):
-    if b['group']!=last: gbar(row,'■ '+b['group']); row+=1; last=b['group']
-    srow[i]=row; put(row,1,i+1,al='center'); put(row,2,b['maker'],b=True); put(row,3,b['equip']); put(row,4,VES[:3],al='center')
+    key=(b['vessel'],b['group'])
+    if key!=last: gbar(row,'■ '+(b['vessel']+' · ' if VES=='ALL' else '')+b['group']); row+=1; last=key
+    srow[i]=row; put(row,1,i+1,al='center'); put(row,2,b['maker'],b=True); put(row,3,b['equip']); put(row,4,b['vessel'][:3],al='center')
     for k in KEYS: put(row,BASE[k],None); put(row,ORG[k],orgs(b,k) if k in b['sup'] else None,al='center')
     put(row,NOTE,b['note']); row+=1
 ws.cell(row,2,'※ 요약 금액 = 아래 상세의 "비교금액"(비교 건) 또는 "소계"(그 외). 단가 없는 칸의 회신 내용은 상세표에 있음').font=fnt(sz=8,c='808080',i=True); row+=2
@@ -102,7 +106,7 @@ ws.cell(row,1,'2. 메이커별 상세').font=fnt(True,11); row+=1
 DET=['No','품명','Part No.','수량','단위']+['단가','금액','납기','구분']*NS+['최저','차액','차이%','비고']
 row=header(row,DET)
 for i,b in enumerate(B):
-    gbar(row,f"■ {b['maker']}  —  {b['equip']}  |  {VES}"); b['gbar']=row; row+=1
+    gbar(row,f"■ {b['maker']}  —  {b['equip']}  |  {b['vessel']}"); b['gbar']=row; row+=1
     main=[r for r in b['rows'] if not r['opt']]; opt=[r for r in b['rows'] if r['opt']]
     def item(rw,no):
         global row
@@ -156,12 +160,12 @@ ws.page_setup.orientation='landscape'; ws.page_setup.fitToWidth=1; ws.page_setup
 MAIN=ws.title; used_names=set()
 for i,b in enumerate(B,1):
     nm=re.sub(r'[\[\]:*?/\\]','-',b['maker']).replace('  ',' ')
-    nm=f'{i:02d} {nm}'[:31]
+    nm=(f'{i:02d} {b["vessel"][:3]} {nm}' if VES=='ALL' else f'{i:02d} {nm}')[:31]
     while nm in used_names: nm=nm[:29]+f'{i%100:02d}'
     used_names.add(nm); sh=wb.create_sheet(nm)
     for c,w in enumerate(widths,1): sh.column_dimensions[L(c)].width=w
     sh.column_dimensions[L(HELP)].hidden=True
-    sh.cell(1,1,f"{i}. {b['maker']}  —  {b['equip']}  |  {VES}").font=fnt(True,13)
+    sh.cell(1,1,f"{i}. {b['maker']}  —  {b['equip']}  |  {b['vessel']}").font=fnt(True,13)
     bk=sh.cell(1,NOTE,'← 요약으로'); bk.hyperlink=f"#'{MAIN}'!B{srow[i-1]}"; bk.font=Font(name=F,size=9,color='0563C1',underline='single')
     sh.cell(2,1,'구분: '+b['group']).font=fnt(True); sh.cell(2,3,b['note']).font=fnt()
     r=4; r=header(r,DET,sh); first=r; sh.freeze_panes=f'C{r}'
@@ -177,4 +181,22 @@ for i,b in enumerate(B,1):
     sh.sheet_view.showGridLines=False; sh.sheet_view.zoomScale=85
     for cell in (ws.cell(srow[i-1],2),ws.cell(b['gbar'],1)):
         cell.hyperlink=f"#'{nm}'!A1"; cell.font=Font(name=F,size=9,bold=True,color='0563C1',underline='single')
+if len(sys.argv)>3:
+    import json
+    inv=json.load(open(sys.argv[3])); iw=wb.create_sheet('견적 수신 목록(12-08)',1)
+    iw['A1']='12/08 받은 zip(39개 파일) 정리 — 신규 / 중복 / 요청서·참고'; iw['A1'].font=fnt(True,13)
+    iw['A2']='같은 견적이 이미 반영된 파일은 "중복", 본선 요청서·우리가 보낸 RFQ 양식·사진은 "견적 아님"으로 구분했어요. 회색 글씨 = 비교표에 새로 넣지 않은 파일'; iw['A2'].font=fnt(sz=9,c='595959')
+    from collections import Counter
+    cnt=Counter(x[3] for x in inv); r=4
+    for t,n in cnt.most_common():
+        iw.cell(r,1,t).font=fnt(True); iw.cell(r,3,f'{n}개').font=fnt(); r+=1
+    r+=1
+    for c,t in enumerate(['No','업체','선박','구분','파일명','처리 내용'],1):
+        x=iw.cell(r,c,t); x.font=fnt(True); x.fill=HEAD; x.border=BOX; x.alignment=Alignment(horizontal='center')
+    for n,row_ in enumerate(inv,1):
+        r+=1
+        for c,v in enumerate([n,row_[0],row_[1],row_[3],row_[2],row_[4]],1):
+            x=iw.cell(r,c,v); x.border=BOX; x.font=fnt(c==4 and row_[3]=='신규', c='000000' if row_[3]=='신규' else '808080'); x.alignment=Alignment(vertical='center',wrap_text=c in (5,6))
+    for c,w in enumerate([5,12,12,12,58,70],1): iw.column_dimensions[L(c)].width=w
+    iw.sheet_view.showGridLines=False; iw.freeze_panes=iw.cell(7+len(cnt),1)
 wb.save(sys.argv[1]); print(VES,'blocks',len(B),'rows',last_row,'suppliers',KEYS)
