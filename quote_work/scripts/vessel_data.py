@@ -337,3 +337,19 @@ B.append(blk(U,'RMS 12/03 견적 (선박 미기재)','Limit switch / lifeboat co
   R('Lifeboat compass with cover, CCS cert. 50mm (YUQIN YQ-50F) – "Compass, wheelmarked" 대체','101181',1,'EA','RMS: 대체품 제안',r=Q(96900,7,'대체품')),
   R('V-belt 380J-3 SIYANG SY000838 V13×1050','',2,'PCS','',r=Q(58000,7)),R('V-belt 380J-3 SIYANG SY000838 V13×1050','',1,'PCS','',r=Q(58000,7)),
   R('Handling cost','',1,'PCS','RMS 별도 청구',r=Q(280000,7))]))
+
+# ======================================================================
+# 12/09 보정: 1123 비교표 대조 결과 반영 (누락 복구, 명칭 통일)
+# ======================================================================
+b=find(M,'VEGA')
+for r_ in b['rows']: r_['s']['r']=T('견적 불가')
+b['note']+=' / RMS: 견적 불가(10/30)'
+b=find(M,'GME')
+b['rows']=[R('Shaft torque meter GT 2000 – transducer in rotor','Rotor transducer + service engineer calibration',1,'PCS','납기 30 영업일',r=Q(4300000,42)),
+  R('Service engineer – initial calibration (basic daily rate)','',1,'DAY','',r=Q(1430000,None)),
+  R('Service engineer – travel time / waiting','',1,'DAY','',r=Q(716000,None)),
+  R('Travel expenses (airfare, ground transport)','',1,'LOT','실비 청구 (RMS 항공 등급 정책 확인)',r=T('실비')),
+  R('Accommodation / hotel','',1,'LOT','실비 청구',r=T('실비'))]
+for b_ in B:
+    if b_['vessel']==O and b_['maker']=='STORE': b_['maker']='STORE (NONE)'
+    if b_['vessel']==O and b_['maker']=='미제시 품목': b_['maker']='RMS·DINTEC 미제시 품목'

@@ -1,0 +1,1498 @@
+[
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1014(OWS).xlsx",
+"vessel": "AEOLUS",
+"status": "반영 후 대체 — 옥슨 최신 견적(IOB-AEL-26-1029 SKF, 롱 엘리먼트 5PC)으로 교체"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1016(ME).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1028(SEBANG GLOBAL BATTERY).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1028(WEIDMULLER).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1029(DONGWHA).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1029(EATON).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1015(SEJIN VC).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(CONSILIUM MARINE).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(GREEN INSTRUMENTS).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(HANJIN FILTER).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(HANLA).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(SAMKUN CENTURY).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(SPECS).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(DR E HORN).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(HANWHA OCEAN).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(MARINECOM).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(SEJIN).xlsx",
+"vessel": "MELICERTES",
+"status": "단가 없음(도면 요청) — 옥슨 SEJIN VC 견적(IOB-MLC-26-1015) 사용"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-NLU-26-1028(NELEUS).xlsx",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-NLU-26-1029(DONGWHA).xlsx",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1016(ME).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1026(SOL VV).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1028(SEBANG GLOBAL BATTERY).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1029(JONG HAP MACHI).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1029(SECURITY SEAL).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "참고",
+"file": "No Climb - product catalogue 2024_compressed.pdf",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "참고",
+"file": "SDS0090UK Ni-MH Battery Pack (SOLO 770) iss9.2.pdf",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① 옥슨 견적 zip",
+"supplier": "참고",
+"file": "a-Solo_770_727___Product_Datasheet (1).pdf",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "참고",
+"file": "IOB RFQ - 08 LUXCO (WESTRONICS).xlsx",
+"vessel": "MELICERTES",
+"status": "참고 — 견적 요청서 양식(단가 없음)"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "참고",
+"file": "IOB RFQ - 17 DR E HORN (oil mist detector).xlsx",
+"vessel": "MELICERTES",
+"status": "참고 — 견적 요청서 양식(단가 없음)"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. AIR TEMP - MELICERTES (HFM-261058555).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 08 LUXCO (WESTRONICS) (HFM-261058556).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 09 HANLA IMS (HFM-261058558).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 10 CONSILIUM MARINE KOREA (HFM-261058559).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 11 MARINECOM (HFM-261058560).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 19 SEBANG GLOBAL BATTERY (ROCKET) (AEOLUS) (HFM-261058565).pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 19 SEBANG GLOBAL BATTERY (ROCKET) (ONEIROI) (HFM-261058566).pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 24 SEJIN (VACUUM TOILET) (HFM-261058571).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 25 HACCP MASTER (GALLEY) (HFM-261058572).pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 26 FLUKE (HFM-261058573).pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 27 MRC (TELEPHONE) (HFM-261058574).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - D01 HANWHA OCEAN - HMMCO (INCINERATOR) (HFM-261058578).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - D05 HF SCIENTIFIC (BWTS TRO ANALYZER) (NELEUS) (HFM-261058582).pdf",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - D06 DONGHWA PNEUTEC (NELEUS) (HFM-261058586).pdf",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - UPS BATTERY (HFM-261058588).pdf",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① 한일후지 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. UV STERILIZER - MELICERTES (HFM-261065650).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "GC-H004_Stay Wire for FWD Mast out of specification_NORTH OCEAN.xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "MARVEL SWALLOW_INITIAL STORE ITEMS BY PRE-DELIVERY.xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "Pages from H2536 PILOT LADDER FINAL DWG.pdf",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "SLW-D-PR-24-V-0003 Spare wires(Crane wire).xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "SLW-V-0003-REQ24 Initial Engine Store 1-1.xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "SLW-V-0021-REQ24 Initial Engine Store 2.xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "① wire rope & ladder zip",
+"supplier": "참고",
+"file": "SLW-V-0053-REQ24 Initial Deck ropes.xlsx",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 01 NORGREN (EGR air filters  service kits).xlsx",
+"vessel": "AEOLUS, MELICERTES, NELEUS, ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 03 DANFOSS (pressure transmitters).xlsx",
+"vessel": "MELICERTES, NELEUS",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 04 WAGO.xlsx",
+"vessel": "AEOLUS, MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 07 VEGA (VEGABAR 83).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 08 SIEMENS (SIPART PS2 I-P converter).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 10 HSME (PMI sensor).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 11 GRUNDFOS (EGR WTS water supply pump).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 15 AQUAFILTER (EXCITO-5-B) N.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 25 HACCP MASTER (galley).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 27 MRC (telephone).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 30 hyd  solenoid Cargo.xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 31 EGR WTS PUMP.xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "10/30",
+"bundle": "② RMS 견적 zip",
+"supplier": "DINTEC",
+"file": "SS26000831_01_SQTN_VESSEL ONEIROI spare part.pdf",
+"vessel": "ONEIROI",
+"status": "반영 — DINTEC 열 (USD → 환율 환산)"
+},
+{
+"date": "10/30",
+"bundle": "③ 옥슨 LUXCO",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(LUXCO).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1029(SKF MARINE).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(ALFA LAVAL).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(DONGWHA).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 18 GREEN INSTRUMENTS (O2 ANALYZER) (HFM-261058564).pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 21 EATON (UPS BATTERY) (HFM-261058568).pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 23 SEANET - D&J WITH (CCTV) (HFM-261058570).pdf",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 30 HYD. SOLENOID CARGO WITH PHOTOS (HFM-261058576).pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/02",
+"bundle": "④ 10/30 오후 이후 zip",
+"supplier": "RMS",
+"file": "RMS_KR_Quotation-QKPC03PC2610290089- IOB- 23 RFQs.xlsx",
+"vessel": "-",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - 02 SAMKUN CENTURY.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - 06 SPECS.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - 07 HERIANA.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - 18 GREEN INSTRUMENTS (O2 analyzer).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - 21 EATON (UPS battery).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D00 EGR SENSOR.xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D01 HANWHA OCEAN - HMMCO (incinerator).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D04 HANJIN FILTER GE.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D05 HF SCIENTIFIC (BWTS TRO analyzer).xlsx",
+"vessel": "NELEUS, ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/03",
+"bundle": "⑤ S1 마린 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D06 DONGHWA PNEUTEC.xlsx",
+"vessel": "AEOLUS, MELICERTES, NELEUS",
+"status": "반영 후 대체 — S1 수정본(⑥ 묶음, Impeller 단가 추가)으로 교체"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "RMS",
+"file": "IOB RFQ - 09 GME (shaft torque meter GT 2000).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "S1 마린",
+"file": "IOB RFQ - D06 DONGHWA PNEUTEC S1마린.xlsx",
+"vessel": "AEOLUS, MELICERTES, NELEUS",
+"status": "반영"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "옥슨",
+"file": "IOB-AEL-26-1029(SKF MARINE).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(ALFA LAVAL).xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1028(HERIANA).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "옥슨",
+"file": "IOB-MLC-26-1029(DONGWHA).xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "옥슨",
+"file": "IOB-ONR-26-1028(HI AIR KOREA).xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 18 GREEN INSTRUMENTS (O2 ANALYZER) (HFM-261058564).pdf",
+"vessel": "MELICERTES",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 21 EATON (UPS BATTERY) (HFM-261058568).pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 23 SEANET - D&J WITH (CCTV) (HFM-261058570).pdf",
+"vessel": "NELEUS",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 30 HYD. SOLENOID CARGO WITH PHOTOS (HFM-261058576).pdf",
+"vessel": "ONEIROI",
+"status": "중복 — ④ 묶음과 같은 파일"
+},
+{
+"date": "11/05",
+"bundle": "⑥ 10/30 추가견적 zip",
+"supplier": "RMS",
+"file": "RMS_KR_Quotation-QKPC03PC2610290089- IOB- 23 RFQs.xlsx",
+"vessel": "-",
+"status": "중복 — ④ 묶음 RMS 통합견적과 내용 동일(띄어쓰기 1칸 차이)"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "S1 마린",
+"file": "AEO-C-SP-26-V-0009_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "옥슨",
+"file": "AEO-C-SP-26-V-0011(CARGO PCV).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "S1 마린",
+"file": "AEO-C-SP-26-V-0011_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "S1 마린",
+"file": "AEO-E-SP-26-V-0017_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "S1 마린",
+"file": "AEO-E-SP-26-V-0018_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "옥슨",
+"file": "AEO-E-SP-26-V-0019(FW.GE).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "참고",
+"file": "BWTS_CATALOG_S1 MARINE.pdf",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "S1 마린",
+"file": "IOB REQ-04 WAGO_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 05 HI AIR KOREA (ONEIROI) (HFM-261058553).pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-E-SP-26-V-0017 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "요청서",
+"file": "[견적불가] AEOLUS_10. BWTS (2) HD.xlsx",
+"vessel": "AEOLUS",
+"status": "견적 요청서([견적불가] 표기) — 이후 RMS 일부 견적(⑧)으로 반영"
+},
+{
+"date": "11/09",
+"bundle": "⑦ 11/5 이후 견적 zip",
+"supplier": "요청서",
+"file": "[견적불가] AEOLUS_10. BWTS HD_AEO-C-SP-26-V-0012.xlsx",
+"vessel": "AEOLUS",
+"status": "견적 요청서([견적불가] 표기) — 이후 DINTEC 견적(⑪)으로 반영"
+},
+{
+"date": "11/09",
+"bundle": "⑧ RMS BWTS·FWG 2건",
+"supplier": "RMS",
+"file": "AEOLUS_10. BWTS (2) HD - 견적서 QKPC03PC2611050043(KQU-000119657)(아이템 1개 추가견적).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/09",
+"bundle": "⑧ RMS BWTS·FWG 2건",
+"supplier": "RMS",
+"file": "AEOLUS_4. FWG COM - 견적서 QKPC03PC2611050043(KQU-000119652).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑨ GMS zip",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-C-SP-26-V-0009 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑨ GMS zip",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-C-SP-26-V-0011 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑨ GMS zip",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-E-SP-26-V-0017 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/10",
+"bundle": "⑨ GMS zip",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-E-SP-26-V-0018 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑨ GMS zip",
+"supplier": "GMS",
+"file": "QUOTATION_GQ261103008 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034454_01_SQTN_20261023 동화뉴텍 Temp sensor.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034454_01_SQTN_20261023.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑩ 묶음과 같은 파일"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034460_01_SQTN_20261109.pdf",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "참고",
+"file": "DB26034465 참고자료.jpg",
+"vessel": "-",
+"status": "참고자료 (견적 아님)"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034465_01_SQTN_20261022 Cooling chamber 이거 뭔지 질문 뭐에 대한 견적인지.pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034753_01_SQTN_20261022 Sol Vv PACKER , ATOS.pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034753_01_SQTN_20261022 Sol Vv 대기중.pdf",
+"vessel": "ONEIROI",
+"status": "반영 안 함 — 같은 번호 수정견적(11/10, PARKER·ATOS)으로 대체"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034754_01_SQTN_20261021  RMS Win.pdf",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/10",
+"bundle": "⑩ DINTEC zip",
+"supplier": "DINTEC",
+"file": "DB26034773_01_SQTN_20261022(1) SEANET CCTV.pdf",
+"vessel": "NELEUS",
+"status": "반영"
+},
+{
+"date": "11/17",
+"bundle": "⑪ DINTEC 3건",
+"supplier": "DINTEC",
+"file": "DB26037752_01_SQTN_20261113.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/17",
+"bundle": "⑪ DINTEC 3건",
+"supplier": "DINTEC",
+"file": "DB26037756_01_SQTN_20261113.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/17",
+"bundle": "⑪ DINTEC 3건",
+"supplier": "DINTEC",
+"file": "DB26037751_01_SQTN_20261113.pdf",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "S1 마린",
+"file": "AEO-C-SP-26-V-0009_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "옥슨",
+"file": "AEO-C-SP-26-V-0010(FG COMPRESSOR).xlsx",
+"vessel": "AEOLUS",
+"status": "반영"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "옥슨",
+"file": "AEO-C-SP-26-V-0011(CARGO PCV).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "S1 마린",
+"file": "AEO-C-SP-26-V-0011_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "S1 마린",
+"file": "AEO-E-SP-26-V-0017_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "S1 마린",
+"file": "AEO-E-SP-26-V-0018_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "옥슨",
+"file": "AEO-E-SP-26-V-0019(FW.GE).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "RMS",
+"file": "AEOLUS_10. BWTS (2) HD - 견적서 QKPC03PC2611050043(KQU-000119657)(아이템 1개 추가견적).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — ⑧ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "RMS(추정)",
+"file": "AEOLUS_10. BWTS HD - 현대마린솔루션 직구매.xlsx",
+"vessel": "AEOLUS",
+"status": "단가 없음 — \"현대마린솔루션 직구매 권유\" 회신, 파워팩 비고에 표기"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "RMS",
+"file": "AEOLUS_4. FWG COM - 견적서 QKPC03PC2611050043(KQU-000119652).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — ⑧ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "참고",
+"file": "BWTS_CATALOG_S1 MARINE.pdf",
+"vessel": "-",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "DINTEC",
+"file": "DB26034454_01_SQTN_20261023.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑩ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "DINTEC",
+"file": "DB26034460_01_SQTN_20261109.pdf",
+"vessel": "MELICERTES",
+"status": "중복 — ⑩ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "S1 마린",
+"file": "IOB REQ-04 WAGO_QUOTATION.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "한일후지",
+"file": "QUOTATION RFQ NO. IOB RFQ - 05 HI AIR KOREA (ONEIROI) (HFM-261058553).pdf",
+"vessel": "ONEIROI",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/17",
+"bundle": "⑫ 11/5 이후 견적 zip (재전송)",
+"supplier": "GMS",
+"file": "QUOTATION_AEO-E-SP-26-V-0017 IOB.pdf",
+"vessel": "AEOLUS",
+"status": "중복 — ⑦ 묶음과 같은 파일"
+},
+{
+"date": "11/23",
+"bundle": "⑬ XINYUN 3건",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 11 EGR SENSOR.xlsx",
+"vessel": "ONEIROI",
+"status": "반영"
+},
+{
+"date": "11/23",
+"bundle": "⑬ XINYUN 3건",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 4 GREEN INSTRUMENTS (O2 analyzer).xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "11/23",
+"bundle": "⑬ XINYUN 3건",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 8 SPECS.xlsx",
+"vessel": "MELICERTES",
+"status": "반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "MELICERTES_EL. STORE REQUESITION_0000129926.xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — MELICERTES 전기 저장품 27품목 → 반영 (EL. STORE 블록)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "참고",
+"file": "picture.jpg",
+"vessel": "ONEIROI",
+"status": "견적 아님 — Deif 절연감시기 사진 (XINYUN SIM-Q 견적 참고용)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "INL GLOBAL",
+"file": "Quotation_INL26111000_NELEUS.pdf",
+"vessel": "NELEUS",
+"status": "중복 — 11/30 받은 INL 밸브 견적과 같은 내용 (이미 반영)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "XY- Quotation - 2026112611.pdf",
+"vessel": "ONEIROI",
+"status": "반영 — ME 유량스위치/온도센서 + 제어신호 PCB 2세트 → 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 8 SPECS.xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — 11/23 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition for FW SYSTEM STERILIZER.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/27) — RMS 124208 견적의 품목 확인용 (삼건 실버카본 필터)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition N2 feed compressr spare parts CONSUMABLES YEARLY 2026.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/27) — TMC N2 소모품 9품목, 견적 대기 목록에 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 3 SKF MARINE (oily water separator).xlsx",
+"vessel": "AEOLUS",
+"status": "반영 — HycaSep 롱 엘리먼트 5PC USD 2,480/개 → 반영 (단가 확인 필요)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "SUB SQ_MELICERTES_MLC_R10_LUBE_OIL_GREASE_0000129622.xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — 12/01 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "SUB SQ_MELICERTES_MLC_R02_PHOENIX_SSR_0000129624.xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — 12/01 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "옥슨",
+"file": "AEO-C-SP-26-V-0010(FG COMPRESSOR).xlsx",
+"vessel": "AEOLUS",
+"status": "중복 — 11/17 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 5 DR E HORN (oil mist detector).xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — DR E HORN MEV283 ×2 USD 4,875 → 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "SUB SQ_MELICERTES_IOB RFQ 15_0000122674의 복사본.xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — AQUAFILTER 5종 €12.82~33.06 → 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition MAIN AIR COMPRESSOR.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/27) — RMS 124207은 동화 메인 에어컴프레서 필터로 확인"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "Quotation-QKPC03PC2611270080(KQU-000124208).xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 11/30 반영분과 같음 (메이커 = 삼건 F.W. 살균기로 확정)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "KOSSCO",
+"file": "KQ52611205990_P-KVEG-6328 FOR IOB.PDF",
+"vessel": "MLC 외",
+"status": "반영 — VEGABAR 83 5대(10,610,000원+VAT) → MELICERTES 2대분 반영, 나머지 3대는 다른 선박분"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "ONEIROI_GCU motor thermistor.xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 12/01 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "Quotation-QKPC03PC2611270080(KQU-000124207).xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 11/30 반영분과 같음 (메이커 = 동화 메인 에어컴프레서로 확정)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition Flow switch.Temp sensor ME cyl.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/18) — XINYUN 견적 대상 품목 확인용"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "SUB SQ_MELICERTES_MLC_R06_BATTERY_0000129669.xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — 12/01 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "우리 RFQ",
+"file": "IOB_RFQ_-_MLC_R04_AALBORG_BOILER.xlsx",
+"vessel": "MELICERTES",
+"status": "견적 아님 — AFS에 보낸 요청서(단가 없음) — 회신 대기 상태 유지"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition SERVICE CONTROL AIR COMPRESSOR.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/27) — RMS 124206 품목 확인용 (5번 H300E는 JEMACO)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "XY- Quotation - 2026113012.pdf",
+"vessel": "ONEIROI",
+"status": "중복 — 11/30 반영분과 같음 (Deif 절연감시기)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "MELICERTES_spare parts_0000130404 emerson.xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — Emerson 에어 레귤레이터 ×2 €226.55 → 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "Quotation-QKPC03PC2611240158.xlsx",
+"vessel": "NELEUS",
+"status": "중복 — 11/30 반영분과 같음 (Keystone 밸브)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "ONEIROI_Gas bleed v_v spare parts_0000129910.xlsx",
+"vessel": "ONEIROI",
+"status": "반영 — Gas bleed 시트 밸브 ×2 €1,894.20 → 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "KOSSCO",
+"file": "KQ52611205090_P-KGEN-6058_IOB.PDF",
+"vessel": "NELEUS",
+"status": "중복 — 11/30 반영분과 같음 (Keystone 밸브)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "IOB RFQ - 09 GME (shaft torque meter GT 2000).xlsx",
+"vessel": "MELICERTES",
+"status": "중복 — 11/27 반영분과 같음 (RMS 견적)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 11 EGR SENSOR.xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 11/23 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "Quotation-QKPC03PC2611270080(KQU-000124209).xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 11/30 반영분과 같음 (소각기 = HMMCO MAXI 1200 SL WS로 확정)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "본선 요청서",
+"file": "spare_parts_requisition INCINERATOR.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — ONEIROI 요청서(11/27) — 소각기 13품목, 안전장치 예비 없음 메모를 비고에 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "RMS_KR_Quotation-QKPC03PC2610290089- IOB- 23 RFQs.xlsx",
+"vessel": "전체",
+"status": "중복 — 10/30 반영분과 같음"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 4 GREEN INSTRUMENTS (O2 analyzer)의 복사본.xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — 11/25 15:22 최신본 — USD 750/대 정품 5일로 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "Quotation-QKPC03PC2611270080(KQU-000124206).xlsx",
+"vessel": "ONEIROI",
+"status": "중복 — 11/30 반영분과 같음 (동화 NeX 필터류)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "우리 RFQ",
+"file": "IOB RFQ - 2 GME (shaft torque meter GT 2000).xlsx",
+"vessel": "MELICERTES",
+"status": "견적 아님 — GME 요청서 양식(단가 없음) — 견적은 09 파일(RMS)"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "XINYUN",
+"file": "IOB RFQ - 4 GREEN INSTRUMENTS (O2 analyzer).xlsx",
+"vessel": "MELICERTES",
+"status": "이전 버전 — 11/25 15:13 — USD 3,750 COPY PART 12일. 최신은 15:22 복사본(750 정품). 비고에만 표기"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "RMS",
+"file": "QKPC03PC2612030055 Quotation.xlsx",
+"vessel": "미확인",
+"status": "반영 — 리밋스위치·구명정 컴퍼스·V-벨트 (12/03) → 선박 미기재, 별도 블록으로 반영"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "우리 RFQ",
+"file": "IOB_RFQ_-_KEYSTONE_BF_VALVE_NELEUS.xlsx",
+"vessel": "NELEUS",
+"status": "견적 아님 — Keystone 밸브 요청서(단가 없음) — 견적은 RMS·INL·KOSSCO 3곳 반영 완료"
+},
+{
+"date": "12/08",
+"bundle": "⑭ 12/08 zip (전체_견적_추가시킬것들)",
+"supplier": "AFS",
+"file": "MELICERTES_Halogen Lamp for Ice Search Light_0000130733.xlsx",
+"vessel": "MELICERTES",
+"status": "반영 — 서치라이트 램프 ×3 €14.05 → 반영 (요청서와 램프 종류·수량 다름)"
+},
+{
+"date": "12/09",
+"bundle": "⑮ 12/09 업로드 (1123 대조용 비교표)",
+"supplier": "비교표",
+"file": "견적비교_전체_1123.xlsx",
+"vessel": "전체",
+"status": "견적 아님 — 1123 기준 비교표, 현재 데이터와 대조 후 누락분 복구"
+},
+{
+"date": "12/09",
+"bundle": "⑮ 12/09 업로드 (1123 대조용 비교표)",
+"supplier": "비교표",
+"file": "ONEIROI_견적비교_1123.xlsx",
+"vessel": "ONEIROI",
+"status": "견적 아님 — 1123 기준 비교표, 현재 데이터와 대조 후 누락분 복구"
+}
+]

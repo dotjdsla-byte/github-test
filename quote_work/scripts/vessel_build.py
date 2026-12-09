@@ -1,6 +1,8 @@
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vessel_data import B as ALL
+import config_split, config_notes
+config_split.apply(ALL)
 from copy import copy
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill, Border, Side
@@ -101,6 +103,18 @@ for i,b in enumerate(B):
     srow[i]=row; put(row,1,i+1,al='center'); put(row,2,b['maker'],b=True); put(row,3,b['equip']); put(row,4,b['vessel'][:3],al='center')
     for k in KEYS: put(row,BASE[k],None); put(row,ORG[k],orgs(b,k) if k in b['sup'] else None,al='center')
     put(row,NOTE,b['note']); row+=1
+from itertools import combinations
+for a_,c_ in combinations(KEYS,2):
+    rows_=[srow[i] for i,b in enumerate(B) if b['cmp'] and a_ in b['sup'] and c_ in b['sup']]
+    if not rows_: continue
+    put(row,1,None,fill=GRAY); ws.merge_cells(start_row=row,start_column=2,end_row=row,end_column=5)
+    put(row,2,f'합계 {NAME[a_]} vs {NAME[c_]} (공통 {len(rows_)}건)',b=True,fill=GRAY)
+    for c in range(3,6): ws.cell(row,c).border=BOX; ws.cell(row,c).fill=GRAY
+    for c in range(6,CMP): put(row,c,None,fill=GRAY)
+    for k in (a_,c_):
+        col=L(AMT[k]); refs=','.join(f'{col}{r}' for r in rows_)
+        put(row,AMT[k],f'=IF(COUNT({refs})=0,"",SUM({refs}))',MONEY,b=True,fill=GRAY)
+    cmpf(row,fill=GRAY); put(row,NOTE,'두 업체 모두 견적 낸 메이커끼리 합산(공통 품목 기준)',fill=GRAY); row+=1
 ws.cell(row,2,'※ 요약 금액 = 아래 상세의 "비교금액"(비교 건) 또는 "소계"(그 외). 단가 없는 칸의 회신 내용은 상세표에 있음').font=fnt(sz=8,c='808080',i=True); row+=2
 ws.cell(row,1,'2. 메이커별 상세').font=fnt(True,11); row+=1
 DET=['No','품명','Part No.','수량','단위']+['단가','금액','납기','구분']*NS+['최저','차액','차이%','비고']
@@ -181,22 +195,50 @@ for i,b in enumerate(B,1):
     sh.sheet_view.showGridLines=False; sh.sheet_view.zoomScale=85
     for cell in (ws.cell(srow[i-1],2),ws.cell(b['gbar'],1)):
         cell.hyperlink=f"#'{nm}'!A1"; cell.font=Font(name=F,size=9,bold=True,color='0563C1',underline='single')
+def sheet_basic(ws2,title,sub):
+    ws2['A1']=title; ws2['A1'].font=fnt(True,13); ws2['A2']=sub; ws2['A2'].font=fnt(sz=9,c='595959'); ws2.sheet_view.showGridLines=False; ws2.sheet_view.zoomScale=90
+def hdr_row(ws2,r,heads):
+    for c,t in enumerate(heads,1):
+        x=ws2.cell(r,c,t); x.font=fnt(True); x.fill=HEAD; x.border=BOX; x.alignment=Alignment(horizontal='center',vertical='center',wrap_text=True)
+def body(ws2,r,vals,bold_col=None,gray=False,center=()):
+    for c,v in enumerate(vals,1):
+        x=ws2.cell(r,c,v); x.border=BOX; x.font=fnt(c==bold_col,c='808080' if gray else '000000'); x.alignment=Alignment(vertical='center',wrap_text=True,horizontal='center' if c in center else None)
+VNAMES=['AEOLUS','MELICERTES','NELEUS','ONEIROI']
+def vmatch(txt): return VES=='ALL' or VES in txt
+# 구성·시점 상이 시트
+cw=wb.create_sheet('구성·시점 상이',1)
+sheet_basic(cw,'같은 기기인데 견적이 달라지는 항목 정리','① 같은 업체·같은 부품이 견적 시점(10월/11월)에 따라 달라진 항목  ② 같은 기기에 대해 업체마다 제안 구성이 다른 항목 — 구성이 다른 건 비교표에서 [구성 상이] 별도 행으로 분리')
+r=4; cw.cell(r,1,'① 견적 시점별 차이 (같은 업체)').font=fnt(True,11); r+=1
+hdr_row(cw,r,['선박','기기 · 품목','업체','이전 견적','이후 견적','변동','비고'])
+cw.merge_cells(start_row=r,start_column=7,end_row=r,end_column=8); cw.cell(r,8).fill=HEAD
+for t in config_notes.TIME:
+    if not vmatch(t[0]): continue
+    r+=1; body(cw,r,list(t)+[None],bold_col=3,center=(3,6)); cw.merge_cells(start_row=r,start_column=7,end_row=r,end_column=8); cw.row_dimensions[r].height=44
+r+=2; cw.cell(r,1,'② 제안 구성이 다른 항목 (같은 기기)').font=fnt(True,11); r+=1
+hdr_row(cw,r,['선박','기기 · 품목','요청 구성','업체','제안 구성 (모델 · 세트 구성)','단가 (KRW)','납기','비교표 처리'])
+for t in config_notes.CFG:
+    if not vmatch(t[0]): continue
+    r+=1; body(cw,r,list(t),bold_col=4,center=(4,7)); cw.row_dimensions[r].height=40
+    if '별도 행' in t[7]: cw.cell(r,8).font=fnt(True,c='C00000')
+for c,w in enumerate([16,40,30,26,44,40,16,34],1): cw.column_dimensions[L(c)].width=w
+# 견적 수신 목록
 if len(sys.argv)>3:
     import json
-    inv=json.load(open(sys.argv[3])); iw=wb.create_sheet('견적 수신 목록(12-08)',1)
-    iw['A1']='12/08 받은 zip(39개 파일) 정리 — 신규 / 중복 / 요청서·참고'; iw['A1'].font=fnt(True,13)
-    iw['A2']='같은 견적이 이미 반영된 파일은 "중복", 본선 요청서·우리가 보낸 RFQ 양식·사진은 "견적 아님"으로 구분했어요. 회색 글씨 = 비교표에 새로 넣지 않은 파일'; iw['A2'].font=fnt(sz=9,c='595959')
-    from collections import Counter
-    cnt=Counter(x[3] for x in inv); r=4
-    for t,n in cnt.most_common():
-        iw.cell(r,1,t).font=fnt(True); iw.cell(r,3,f'{n}개').font=fnt(); r+=1
-    r+=1
-    for c,t in enumerate(['No','업체','선박','구분','파일명','처리 내용'],1):
-        x=iw.cell(r,c,t); x.font=fnt(True); x.fill=HEAD; x.border=BOX; x.alignment=Alignment(horizontal='center')
-    for n,row_ in enumerate(inv,1):
-        r+=1
-        for c,v in enumerate([n,row_[0],row_[1],row_[3],row_[2],row_[4]],1):
-            x=iw.cell(r,c,v); x.border=BOX; x.font=fnt(c==4 and row_[3]=='신규', c='000000' if row_[3]=='신규' else '808080'); x.alignment=Alignment(vertical='center',wrap_text=c in (5,6))
-    for c,w in enumerate([5,12,12,12,58,70],1): iw.column_dimensions[L(c)].width=w
-    iw.sheet_view.showGridLines=False; iw.freeze_panes=iw.cell(7+len(cnt),1)
+    inv=json.load(open(sys.argv[3])); iw=wb.create_sheet('견적 수신 목록',1)
+    sheet_basic(iw,'견적 수신 목록 — 받은 파일 전체와 비교표 반영 여부 (10/30 ~ 12/09)','같은 파일을 여러 번 받은 경우 처음 받은 것만 "반영", 나머지는 "중복". 수정본이 온 경우 이전 파일은 "대체". 회색 글씨 = 비교표에 새로 쓰지 않은 파일')
+    def cls(st):
+        return '반영' if st.startswith('반영') and '대체' not in st[:8] else ('중복' if st.startswith('중복') else '기타')
+    sups=[]; 
+    for x in inv:
+        if x['supplier'] not in sups: sups.append(x['supplier'])
+    r=4; hdr_row(iw,r,['업체','반영','중복','대체·기타','합계'])
+    for sname in sups:
+        sel=[x for x in inv if x['supplier']==sname]; r+=1
+        body(iw,r,[sname,sum(1 for x in sel if cls(x['status'])=='반영'),sum(1 for x in sel if cls(x['status'])=='중복'),sum(1 for x in sel if cls(x['status'])=='기타'),len(sel)],bold_col=1,center=(2,3,4,5))
+    r+=2; hdr_row(iw,r,['No','받은 날','묶음','업체','파일명','선박','처리 내용']); first_inv=r+1
+    for n,x in enumerate(inv,1):
+        r+=1; used=cls(x['status'])=='반영'
+        body(iw,r,[n,x['date'],x['bundle'],x['supplier'],x['file'],x['vessel'],x['status']],gray=not used,center=(1,2))
+    for c,w in enumerate([12,10,34,12,62,14,70],1): iw.column_dimensions[L(c)].width=w
+    iw.freeze_panes=iw.cell(first_inv,1); iw.auto_filter.ref=f'A{first_inv-1}:G{r}'
 wb.save(sys.argv[1]); print(VES,'blocks',len(B),'rows',last_row,'suppliers',KEYS)
