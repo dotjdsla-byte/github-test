@@ -1574,5 +1574,13 @@
   "file": "Quotation-QKPC03PC2611270080(KQU-000124209).xlsx",
   "vessel": "ONEIROI",
   "status": "중복 — 11/30 반영분과 같음 (HMMCO 소각기)"
+ },
+ {
+  "date": "12/10",
+  "bundle": "⑰ 12/10 옥슨 업로드",
+  "supplier": "옥슨",
+  "file": "IOB-ONR-26-1209MAIN_AIR_COMP.xlsx",
+  "vessel": "ONEIROI",
+  "status": "반영 — 동화 H-274 메인 에어컴프레서 필터 (정품 / 비품 2안)"
  }
 ]
