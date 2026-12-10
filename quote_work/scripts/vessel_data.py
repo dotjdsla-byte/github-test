@@ -353,3 +353,21 @@ b['rows']=[R('Shaft torque meter GT 2000 – transducer in rotor','Rotor transdu
 for b_ in B:
     if b_['vessel']==O and b_['maker']=='STORE': b_['maker']='STORE (NONE)'
     if b_['vessel']==O and b_['maker']=='미제시 품목': b_['maker']='RMS·DINTEC 미제시 품목'
+
+# ======================================================================
+# 12/10 추가: S1 마린 ONEIROI 견적 3건 (S1M2612-088 / -089 / -090, 일자 2026-12-10)
+# ======================================================================
+b=find(O,'DONGHWA PNEUTEC','NeX-55WB')
+for r_,(up,) in zip(b['rows'],[(43200,),(432000,),(5400,),(86400,),(132000,)]):
+    r_['s']['s']=Q(up,7,'OEM')
+addnote(b['rows'][0],'S1: OEM PART, 7영업일 / 1·2·4번은 표기 사이즈 기준')
+b['note']='S1(OEM PART, 7영업일)이 RMS(정품, 21영업일)보다 훨씬 저렴 — 5개 합계 약 269만원 vs RMS 약 879만원 / S1은 \'정품\'이 아닌 OEM 표기이므로 동일 제품 여부 확인 필요 / 5번 H300E는 JEMACO / 본선 요청 11/27(Routine) 싱가포르 12월'
+b=find(O,'DONGHWA PNEUTEC (MAIN AIR COMP. H-274)')
+for r_,up in zip(b['rows'],[12000,15000]):
+    r_['s']['s']=Q(up,3,'카피품(국산)')
+addnote(b['rows'][0],'S1: IM PART(국산 제작품, 국내외 선사 실적 다수), 3영업일')
+b['note']='S1(국산 IM PART, 3영업일)이 RMS(정품, 10영업일)보다 약 1/6~1/15 수준 — 정품이 아닌 국산 제작품이므로 사양 확인 필요 / 본선 요청 11/27(Routine) 싱가포르 12월'
+b=find(O,'SAMKUN CENTURY (F.W. STERILIZER)')
+b['rows'][0]['s']['s']=Q(252000,5,'OEM')
+addnote(b['rows'][0],'S1: OEM PART(정품 공장 생산), 5영업일')
+b['note']='RMS 253,000 vs S1 252,000 — 거의 동일(S1 1,000원 저렴) / 납기 둘 다 5영업일 / RMS는 인증서(CERT) 포함 / 본선 요청 11/27(Routine) 싱가포르 12월'
