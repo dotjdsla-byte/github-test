@@ -1,5 +1,6 @@
 # 노부마린 견적서 양식 그대로 복사해 확인 대상 품목만 남긴 시트 3장 추가 (원본 시트는 손대지 않음)
-# 사용: python3 -I list_nobu_check.py <노부 원본 xls> <노부 변환본 xlsx> <3사 비교표 xlsx> <출력 xlsx>
+# 사용: python3 -I list_nobu_check.py <노부 원본 xls> <노부 변환본 xlsx> <3사 비교표 xlsx> <출력 xlsx> [배수]
+# 배수를 주면 노부 송부용(영문, 타사 정보 없음) 가격 재확인 시트 1장만 만든다
 import sys, os, time, subprocess, tempfile, re, openpyxl
 import uno
 from com.sun.star.beans import PropertyValue
@@ -10,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 대응·단위환산 결과는 report_nobu.py의 계산부를 그대로 사용
 code = open(os.path.join(HERE, 'report_nobu.py'), encoding='utf-8').read()
 g = {'__file__': os.path.join(HERE, 'report_nobu.py'), '__name__': 'calc'}
+FACTOR = float(sys.argv[5]) if len(sys.argv) > 5 else None
 sys.argv = ['report_nobu.py', CONV, THREE, os.devnull]
 exec(code[:code.index('wb = openpyxl.Workbook()')], g)
 depts, match, RATE = g['depts'], g['match'], g['RATE']
@@ -91,6 +93,18 @@ SHEETS = [
  ('③ 수량조정', 'QUOTATION — ③ 수량 조정·확인 품목', L3,
   [('3사 견적\n수량', 2400, None), ('권장 수량\n(노부 단위)', 2400, '#,##0'), ('확정 수량', 2200, '#,##0'), ('사유', 11000, None)])]
 
+if FACTOR:
+    R = []
+    for d in depts:
+        for x in d['rows']:
+            v = others(x).values()
+            if x['price'] and v and 'n' not in x['nc'] and x['price']*RATE >= FACTOR*min(v):
+                note = 'Please confirm pack size / unit.' if x['conv'] else None
+                if x is one('DECK', '59'): note = 'Please also compare with item #60 (61-71-76) at SGD 6.95.'
+                R.append((x, [None, None, note]))
+    SHEETS = [('PRICE RE-CHECK', 'QUOTATION - PRICE RE-CHECK REQUEST', R,
+               [('REVISED\nU/PRICE', 2400, '#,##0.00'), ('REVISED\nT/PRICE', 2400, '#,##0.00'), ('REMARKS', 7000, None)])]
+
 def pv(n, v):
     p = PropertyValue(); p.Name = n; p.Value = v; return p
 profile = tempfile.mkdtemp(); pipe = 'nobu%d' % os.getpid()
@@ -163,6 +177,14 @@ try:
                     if h == '확정 수량': c.CellBackColor = 0xFFFF99
                 ws.Rows.getByIndex(n).OptimalHeight = True
         ws.getCellRangeByName('H9').Formula = '=' + '+'.join(subs)
+        if FACTOR:
+            ws.getCellRangeByName('G9').String = 'TOTAL'
+            ws.getCellRangeByName('F3').Formula = '=DATE(2026;12;24)'
+            for drow, rows in blocks:
+                for r in rows:
+                    n = new[r]
+                    ws.getCellByPosition(9, n-1).Formula = '=IF(I%d="";"";E%d*I%d)' % (n, n, n)
+                    ws.getCellByPosition(8, n-1).CellBackColor = 0xFFFF99
         ws.PageStyle = 'NobuList'
         area = CellRangeAddress(); area.Sheet = pos; area.StartColumn = 0; area.StartRow = 0
         area.EndColumn = 7 + len(cols); area.EndRow = len(keep) - 1
@@ -170,7 +192,9 @@ try:
         head = CellRangeAddress(); head.Sheet = pos; head.StartRow = 6; head.EndRow = 6
         ws.setTitleRows(head); ws.setPrintTitleRows(True)
         print(name, len(lst), 'items')
-    doc.Sheets.getByName(base)
+    if FACTOR:
+        doc.Sheets.removeByName(base)
+        ws = doc.Sheets.getByIndex(0); area.Sheet = 0; ws.setPrintAreas((area,))
     doc.storeToURL(uno.systemPathToFileUrl(OUT), (pv('FilterName', 'Calc MS Excel 2007 XML'),))
     doc.close(True)
     try: desktop.terminate()
