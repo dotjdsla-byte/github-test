@@ -1,6 +1,7 @@
 # 노부마린 견적서 양식 그대로 복사해 확인 대상 품목만 남긴 시트 3장 추가 (원본 시트는 손대지 않음)
 # 사용: python3 -I list_nobu_check.py <노부 원본 xls> <노부 변환본 xlsx> <3사 비교표 xlsx> <출력 xlsx> [배수]
 # 배수를 주면 노부 송부용(영문, 타사 정보 없음) 가격 재확인 시트 1장만 만든다
+# 'vessel'을 주면 본선 문의용(영문, 단가 없음) 수량·코멘트 확인 시트 1장만 만든다
 import sys, os, time, subprocess, tempfile, re, openpyxl
 import uno
 from com.sun.star.beans import PropertyValue
@@ -11,7 +12,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 대응·단위환산 결과는 report_nobu.py의 계산부를 그대로 사용
 code = open(os.path.join(HERE, 'report_nobu.py'), encoding='utf-8').read()
 g = {'__file__': os.path.join(HERE, 'report_nobu.py'), '__name__': 'calc'}
-FACTOR = float(sys.argv[5]) if len(sys.argv) > 5 else None
+ARG = sys.argv[5] if len(sys.argv) > 5 else None
+VESSEL = ARG == 'vessel'
+FACTOR = float(ARG) if ARG and not VESSEL else None
+SEND = bool(FACTOR) or VESSEL          # 외부 송부용(시트 1장)
 sys.argv = ['report_nobu.py', CONV, THREE, os.devnull]
 exec(code[:code.index('wb = openpyxl.Workbook()')], g)
 depts, match, RATE = g['depts'], g['match'], g['RATE']
@@ -78,7 +82,12 @@ QTY = [('DECK', '1', None, '노부가 수량 재확인 요청 (3사 견적도 50
  ('GALLEY //', '57', None, '3사표에 요청 수량 0 — 필요 수량 확인'),
  ('GALLEY //', '60', None, '3사표에 요청 수량 0 — 필요 수량 확인'),
  ("GALLEY ADD'L", '30', None, '노부 재고 1개뿐 / 3사 견적 4개 → 3개 부족'),
- ("GALLEY ADD'L", '46', 6, '3사 견적은 6개 (옥슨은 5개 단위 판매)')]
+ ("GALLEY ADD'L", '46', 6, '3사 견적은 6개 (옥슨은 5개 단위 판매)'),
+ ('LSA', '26', None, '노부 문의: Survitec 부품 직접 수배 여부'),
+ ('LSA', '27', None, '노부 문의: Survitec 부품 직접 수배 여부'),
+ ('ENGINE // IOB-ONR-26-1208-3', '103', None, '노부 문의: 상세 사양 요청'),
+ ('ENGINE // IOB-ONR-26-1208-3', '104', None, '노부 문의: 상세 사양 요청'),
+ ('LIFEBOAT', '4', None, '노부 문의: V벨트 톱니 수 5 / 8 / 15 중 선택')]
 L3 = []
 for dkey, no, rec, why in QTY:
     x = one(dkey, no); y = x.get('m')
@@ -104,6 +113,48 @@ if FACTOR:
                 R.append((x, [None, None, note]))
     SHEETS = [('PRICE RE-CHECK', 'QUOTATION - PRICE RE-CHECK REQUEST', R,
                [('REVISED\nU/PRICE', 2400, '#,##0.00'), ('REVISED\nT/PRICE', 2400, '#,##0.00'), ('REMARKS', 7000, None)])]
+
+ASK = {   # (부서, 번호): 본선에 보낼 질문
+ ('DECK', '1'): 'Supplier asks to re-check required qty. Please confirm.',
+ ('DECK', '5'): 'Quoted 2 COIL; other quotations are for 4 COIL. Please confirm required qty.',
+ ('DECK', '6'): 'Quoted 2 COIL; other quotations are for 4 COIL. Please confirm required qty.',
+ ('DECK', '8'): 'Quoted 2 COIL; other quotations are for 4 COIL. Please confirm required qty.',
+ ('DECK', '22'): 'Quoted 50 PCS; other quotations are for 150 PCS. Please confirm.',
+ ('DECK', '23'): 'Quoted 10 PCS; other quotations are for 20 PCS. Please confirm.',
+ ('DECK', '24'): 'Quoted 10 PCS; other quotations are for 20 PCS. Please confirm.',
+ ('DECK', '35'): 'Supplier asks to re-check qty (1 BOX = 100 PCS; other quotations: 500 PCS = 5 BOX).',
+ ('DECK', '42'): 'Quoted 1 PC; other quotations are for 5 PCS. Please confirm.',
+ ('DECK', '45'): 'Quoted 2 PCS; other quotations are for 10 PCS. Please confirm.',
+ ('DECK', '50'): 'Quoted 10 PCS; other quotations are for 50 PCS. Please confirm.',
+ ('DECK', '54'): 'Quoted 13 PKT of 40 (520 PCS); other quotations are for 1,500 PCS. Please confirm.',
+ ('DECK', '55'): 'Quoted 200 PCS; other quotations are for 1,000 PCS. Please confirm.',
+ ('DECK', '58'): 'Quoted 1 PC; other quotations are for 5 PCS. Please confirm.',
+ ('LSA', '6'): 'Quoted 6 SET; other quotations are for 3 SET. Please confirm.',
+ ('LSA', '26'): 'Supplier asks: direct arrangement with maker? Please confirm requirement.',
+ ('LSA', '27'): 'Supplier asks: direct arrangement with maker? Please confirm requirement.',
+ ('PPE', '13'): 'Quoted 10 PKT of 20 (200 PCS); other quotations are for 100 PCS. Please confirm.',
+ ('ELECTRICAL', '9'): 'Please confirm if this duplicates Engine item #101 (Circlip kit).',
+ ('ELECTRICAL', '10'): 'Please confirm if this duplicates Engine item #101 (Circlip kit).',
+ ('ENGINE // IOB-ONR-26-1208-11', '3'): 'Supplier asks to re-check qty (1 BOX = 100 PCS). Please confirm.',
+ ('ENGINE // IOB-ONR-26-1208-3', '100'): 'Minimum order 5 PCS; other quotations are for 1 PC. Is 5 PCS acceptable?',
+ ('ENGINE // IOB-ONR-26-1208-3', '103'): 'Supplier needs more details. Please send maker / size / drawing or photo.',
+ ('ENGINE // IOB-ONR-26-1208-3', '104'): 'Supplier needs more details. Please send maker / size / drawing or photo.',
+ ('GALLEY //', '11'): 'Pack size differs (offer: 100 sheets x 60 PKT). Please confirm required number of sheets.',
+ ('GALLEY //', '15'): 'Quoted 16 PCS; other quotations are for 15 PCS. Please confirm.',
+ ('GALLEY //', '17'): 'Supplier asks to re-check qty (180 small boxes x 5 PKT per BOX). Please confirm.',
+ ('GALLEY //', '28'): 'Supplier asks to re-check qty (pack of 100 offered). Please confirm.',
+ ('GALLEY //', '30'): 'Quoted 250 BTL; other quotations are for 100 BTL. Please confirm.',
+ ('GALLEY //', '56'): 'Supplier asks: 100 rolls or 100 PKT? (offer: 100 rolls per BOX). Please confirm.',
+ ('GALLEY //', '57'): 'Required qty not clear. Please advise.',
+ ('GALLEY //', '60'): 'Required qty not clear. Please advise.',
+ ("GALLEY ADD'L", '30'): 'Supplier has only 1 PC in stock (others quoted 4 PCS). Please advise required qty.',
+ ("GALLEY ADD'L", '46'): 'Quoted 10 PCS; other quotations are for 6 PCS. Please confirm.',
+ ('LIFEBOAT', '4'): 'Supplier asks: PJ991 belt with 5, 8 or 15 teeth? Please advise.'}
+if VESSEL:
+    assert set(ASK) == {(k, n) for k, n, _, _ in QTY}
+    SHEETS = [('VESSEL CHECK', 'QTY / COMMENT CONFIRMATION - TO VESSEL',
+               [(one(k, n), [q, None, None]) for (k, n), q in ASK.items()],
+               [('QUESTION TO VESSEL', 7500, None), ('CONFIRMED\nQTY', 2400, '#,##0'), ('VESSEL COMMENT', 6000, None)])]
 
 def pv(n, v):
     p = PropertyValue(); p.Name = n; p.Value = v; return p
@@ -174,9 +225,24 @@ try:
                     elif val is not None: c.Value = val
                     style(c, wrap=f is None)
                     if f: c.NumberFormat = fmt(f); c.HoriJustify = 3
-                    if h == '확정 수량': c.CellBackColor = 0xFFFF99
+                    if h == '확정 수량' and not VESSEL: c.CellBackColor = 0xFFFF99
                 ws.Rows.getByIndex(n).OptimalHeight = True
         ws.getCellRangeByName('H9').Formula = '=' + '+'.join(subs)
+        if VESSEL:                        # 단가·금액 전부 삭제 후 열 숨김
+            ws.getCellRangeByName('F3').Formula = '=DATE(2026;12;24)'
+            ws.getCellRangeByName('E9:H9').clearContents(31 | 32)
+            ws.Columns.getByIndex(5).Width = 3200     # 금액 열을 숨기면 날짜 칸이 좁아져 넓힘
+            ws.getCellRangeByName('G7:H%d' % len(keep)).clearContents(31)
+            for col in (6, 7): ws.Columns.getByIndex(col).IsVisible = False
+            for drow, rows in blocks:
+                for r in rows:
+                    n = new[r] - 1
+                    cell = ws.getCellByPosition(3, n); text = cell.String
+                    m = re.search(r'<FYI[^>]*SGD[^>]*>', text)
+                    if m:
+                        cur = cell.createTextCursor(); cur.gotoStart(False)
+                        cur.goRight(m.start(), False); cur.goRight(len(m.group()), True); cur.String = ''
+                    for col in (9, 10): ws.getCellByPosition(col, n).CellBackColor = 0xFFFF99
         if FACTOR:
             ws.getCellRangeByName('G9').String = 'TOTAL'
             ws.getCellRangeByName('F3').Formula = '=DATE(2026;12;24)'
@@ -192,7 +258,7 @@ try:
         head = CellRangeAddress(); head.Sheet = pos; head.StartRow = 6; head.EndRow = 6
         ws.setTitleRows(head); ws.setPrintTitleRows(True)
         print(name, len(lst), 'items')
-    if FACTOR:
+    if SEND:
         doc.Sheets.removeByName(base)
         ws = doc.Sheets.getByIndex(0); area.Sheet = 0; ws.setPrintAreas((area,))
     doc.storeToURL(uno.systemPathToFileUrl(OUT), (pv('FilterName', 'Calc MS Excel 2007 XML'),))
